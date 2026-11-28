@@ -52,7 +52,7 @@ this environment and the role each one plays.
     {\textbf{Browser}\\chat, dashboard, alerts, logs,\\reports, confirm box (EN/AR)};
   \node[box,text width=5.0cm] (api) at (4.35,-3.2)
     {\textbf{FastAPI backend} (\code{web\_server.py})\\agent loop, safety guard, tool registry};
-  \node[box,text width=2.3cm] (db) at (1.6,-5.55) {\textbf{SQLite}\\sessions,\\audit log};
+  \node[box,text width=2.3cm] (db) at (1.6,-5.55) {\textbf{SQLite}\\sessions,\\audit log,\\alerts};
   \node[box,text width=4.4cm] (lab) at (5.9,-5.55)
     {\textbf{Containerlab topology}\\1 router, 3 firewalls,\\3 switch/hub segments,\\8 hosts, 3 cameras};
   \node[cloud,text width=3.0cm] (groq) at (11.6,-3.2) {\textbf{Groq cloud API}\\\code{gpt-oss-120b}};
@@ -80,7 +80,7 @@ Router node & FRRouting (\code{frrouting/frr}) image acting as the core router \
 Firewall nodes & Custom Alpine-based image running live iptables rules \\ \hline
 Camera nodes & Custom Alpine-based image running a small Python HTTP service \\ \hline
 Backend & Python 3 / FastAPI, communicating with Docker through the Docker SDK \\ \hline
-Storage & SQLite (Python standard library) for chat sessions and the audit log; a JSON file for the alert history \\ \hline
+Storage & SQLite (Python standard library) for chat sessions, the audit log and the alert history \\ \hline
 Frontend & Vanilla JavaScript single-page application with chat, live dashboard, devices, alerts, logs and reports views, an in-page confirmation box, English/Arabic and light/dark themes, no build step \\ \hline
 Language model & Groq API, \code{openai/gpt-oss-120b}, via an OpenAI-compatible tool-calling interface behind a provider interface \\ \hline
 Notifications & Telegram Bot API (optional) for alerts outside the browser \\ \hline
