@@ -519,6 +519,69 @@ refused, so a web page open in the same browser cannot power a device off or
 confirm a pending action through the user's session.
 
 % ------------------------------------------------------------
+\subsection{Fault Scenarios and Diagnosis}
+\label{sec:diagnosis}
+
+Monitoring tells the operator that a device is down or degraded, but not why.
+A language model asked \emph{why} without evidence tends to guess, and a
+confident wrong cause is worse than no answer. NetMind therefore adds two
+components: fault scenarios, which create known faults to test against, and
+diagnosis playbooks, which collect evidence before the model answers.
+
+\textbf{Fault scenarios.} To judge whether NetMind finds and explains a fault,
+the fault must be known in advance and repeatable. A \emph{Scenarios} page
+offers fourteen faults that can be injected into the lab, grouped as device
+faults (a host or camera powered off, a camera whose stream stops, a host
+under full CPU load), link faults (a host or branch link switched off, 300~ms
+of delay or 40\% packet loss on a branch link, a missing route on the core
+router, a host with a wrong gateway) and security faults (a firewall rule that
+blocks a branch or a camera's stream, Telnet opened to everyone, a camera
+reset to its default password). Each fault is made with the same commands an
+administrator would use inside the container (\code{ip link},
+\code{ip route}, \code{tc} and \code{iptables}), so the fault is real rather
+than simulated in NetMind's own code. Everything needed to undo a fault is
+saved when it is injected, so the lab can always be restored with one action.
+Each run records whether the background collector raised an alert while the
+fault was active and how long that took, and the operator can mark the
+assistant's answer as correct, partly correct or wrong; these records are the
+basis of the evaluation planned for Project~2. For link faults to be
+noticed, the collector also probes every device's lab address from the core
+router and treats 20\% packet loss or a 200~ms round trip as degraded.
+Injected faults are hidden from the assistant, so that it has to find a fault
+rather than read it from the log.
+
+\textbf{Diagnosis playbooks.} One option was to let the model choose freely
+among the low-level tools (ping, routes, interface state) until it found the
+fault. This was rejected because the order and coverage of the checks would
+change from one answer to the next and could not be tested. Instead, the
+checks are fixed in code as playbooks, and the model's role is to explain
+their result. \code{diagnose\_device} checks one device from the device out
+to the core: whether its container runs and, if not, why it stopped (for
+example killed by an operator or out of memory); its interfaces, addresses
+and routes compared with the lab design; the links, any delay or loss
+configured on them, and the rules of its branch firewall and of the core
+router; a ping from the core router; a camera's stream service; and CPU use.
+\code{diagnose\_connectivity} pings and, on failure, traces the route between
+two devices, then runs the same checks at each hop of the path (source, its
+branch firewall, the core router, the other firewall, the destination).
+
+A single fault usually makes several checks fail, and listing all of them as
+problems would mislead the operator. Each failed check is therefore labelled
+as a \emph{symptom} (what the user sees), a \emph{cause} (something wrong on
+that device itself) or a \emph{consequence} (a failure explained by a cause
+found elsewhere). For example, when a branch firewall's link to the core
+router is switched off, the router's end of the same cable loses its carrier
+and its route to the branch disappears; because the topology file records
+which two interfaces form one cable, the report gives one cause and lists the
+other failures as its consequences. The result puts the likely causes first,
+and the system prompt tells the model to answer from them, to say when the
+checks found nothing rather than invent a cause, and to treat devices of one
+branch that fail together as one problem. A third tool,
+\code{get\_recent\_actions}, lists the changes made to a device shortly
+before a fault, so that a fault caused by a confirmed action can be
+recognised as such.
+
+% ------------------------------------------------------------
 \section{Verification and Testing}
 \label{sec:testing}
 
