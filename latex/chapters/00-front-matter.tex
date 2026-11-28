@@ -166,7 +166,9 @@ real physical network, discovering devices by combining ARP scanning, a ping
 sweep, IPv6 neighbour discovery and mDNS without altering their state. A
 working prototype of both modes, together with a live monitoring dashboard,
 alert notifications, persistent storage and an automated test suite, was
-built and validated ahead of schedule. In a pilot evaluation of 28 English and
+built and validated ahead of schedule. The design also includes reversible
+fault scenarios and diagnosis playbooks that report a fault's likely cause
+with evidence. In a pilot evaluation of 28 English and
 Arabic requests, the model behaved correctly in 27 cases, always replied in
 the language of the request, and no destructive action ran without the
 user's confirmation. This document covers the motivation,
@@ -210,7 +212,8 @@ Containerlab، بعنونة IP وتوجيه حقيقيين بين الفروع،
 الأجهزة المتصلة بالجمع بين فحص ARP وفحص ping واكتشاف جيران IPv6 وبروتوكول
 mDNS دون التأثير في حالتها. وقد تم بناء نموذج أولي يُطبّق كلا الوضعين، إلى
 جانب لوحة مراقبة حيّة وتنبيهات وتخزين دائم ومجموعة اختبارات آلية، والتحقق من
-عمله قبل الموعد المقرر. وفي تقييم أولي شمل 28 طلبًا باللغتين العربية
+عمله قبل الموعد المقرر. كما يتضمن التصميم سيناريوهات أعطال يمكن التراجع عنها،
+وخطوات تشخيص تحدد السبب المرجّح للعطل مع الدليل. وفي تقييم أولي شمل 28 طلبًا باللغتين العربية
 والإنجليزية، تصرّف النموذج بشكل صحيح في 27 حالة، وردّ دائمًا بلغة الطلب، ولم
 يُنفَّذ أي إجراء تدميري دون تأكيد المستخدم. ويغطي هذا التقرير دوافع المشروع ومتطلباته وتصميمه
 ومعماريته، والأسباب وراء اختيار الأدوات والتقنيات المستخدمة في بنائه، وخطة
