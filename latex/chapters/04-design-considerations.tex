@@ -84,8 +84,8 @@ Storage & SQLite (Python standard library) for chat sessions, the audit log and 
 Frontend & Vanilla JavaScript single-page application with chat, live dashboard, devices, alerts, logs and reports views, an in-page confirmation box, English/Arabic and light/dark themes, no build step \\ \hline
 Language model & Groq API, \code{openai/gpt-oss-120b}, via an OpenAI-compatible tool-calling interface behind a provider interface \\ \hline
 Notifications & Telegram Bot API (optional) for alerts outside the browser \\ \hline
-Version control & Git, hosted on GitHub, with one issue per task and all changes merged by pull request \\ \hline
-Continuous integration & GitHub Actions workflow running ruff and pytest, with a minimum test coverage, on every pull request \\ \hline
+Version control & Git, hosted on GitHub, with one issue per task and every change linked to its issue \\ \hline
+Continuous integration & GitHub Actions workflow running ruff and pytest, with a minimum test coverage, on every push to the main branch and every pull request \\ \hline
 Lab automation & Makefile (\code{make up}, \code{make down}, \code{make run}, \code{make test}, \code{make lint}, \code{make setup-perms}) with idempotent bridge creation \\ \hline
 \caption{Development and deployment environment}\label{tab:environment}\\
 \end{xltabular}}
