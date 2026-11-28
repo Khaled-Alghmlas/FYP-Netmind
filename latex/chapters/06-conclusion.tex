@@ -52,7 +52,7 @@ capability area, how the requirements gathered in Chapter~3 were met.
   \node[draw,rounded corners=3pt,text width=6.0cm,inner sep=7pt,align=left,right=1.4cm of p1.north east,anchor=north west] (p2) {%
     {\large\bfseries\color{nextred}Project 2 (planned)}\par\smallskip
     \begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
-      \item Fault injection \& root-cause analysis
+      \item Evaluating fault scenarios \& diagnosis
       \item Proactive fixes, firewall rollback
       \item Authentication and roles
       \item MCP server and a hardened agent harness
@@ -141,7 +141,7 @@ calendar, are listed in Table~\ref{tab:roadmap}.
 \hline
 \head \textbf{Milestone} & \textbf{Planned Work} \\ \hline
 \endhead
-M4: Diagnosis & Reversible fault-injection scenarios such as a link going down, packet loss, a stopped service or a firewall misconfiguration (\#25); root-cause-analysis playbooks that diagnose a fault step by step with evidence (\#26) \\ \hline
+M4: Diagnosis & Reversible fault-injection scenarios (\#25) and root-cause-analysis playbooks (\#26), whose design and first version are described in Section~\ref{sec:diagnosis}: running every scenario, measuring detection time and diagnosis accuracy, and covering more fault types \\ \hline
 M5: Safe change & Proactive suggestions and remediation playbooks, always through the confirmation flow (\#29); firewall snapshots, diff, dry run and rollback (\#30); authentication and roles (\#31); new-device detection on the real network (\#32) \\ \hline
 M6: Evaluation & A benchmark of more than 100 English and Arabic prompts measuring tool-selection accuracy, latency and safety (\#34, \#38); comparison of LLM providers and models (\#35); failure and load testing (\#36); a usability study (\#37) \\ \hline
 M7: Delivery & Final thesis chapters, a v1.0 release, demo and mock defences (\#39--\#41) \\ \hline
