@@ -404,11 +404,14 @@ the capability it needs and its risk level. The schema the model receives is
 generated from the function itself: its name, its type hints, and the
 parameter descriptions in its docstring. Adding a tool means writing one
 function; nothing else lists tools. The simulated mode currently offers
-twenty-one tools, and the real mode three. Four of them were added at the end
+twenty-four tools, and the real mode three. Seven of them were added at the end
 of November: \code{traceroute}, \code{get\_routes} and
 \code{get\_interface\_stats} help the model locate where a connection
-breaks, and \code{get\_alerts} lets it answer questions about past events
-from the alert history. All four are read-only.
+breaks, \code{get\_alerts} lets it answer questions about past events
+from the alert history, \code{diagnose\_device} and
+\code{diagnose\_connectivity} run the diagnosis playbooks, and
+\code{get\_recent\_actions} lists the changes made shortly before a fault.
+All seven are read-only.
 
 \textbf{Network backends.} The \code{NetworkBackend} interface describes a
 network NetMind can talk to. \code{ContainerlabBackend} declares seven
