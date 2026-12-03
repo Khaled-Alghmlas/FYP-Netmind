@@ -317,7 +317,8 @@ described in [docs/REPORT.md](docs/REPORT.md).
 
 - The project report is in `latex/`. Build it with XeLaTeX (needed for the
   Arabic abstract): `cd latex && latexmk -xelatex main.tex`, or upload the
-  folder to Overleaf and set the compiler to XeLaTeX.
+  folder to Overleaf and set the compiler to XeLaTeX. LaTeX Workshop uses the
+  document's `latexmk (xelatex)` recipe automatically.
 
 - `topology/registry.json` is gitignored because it contains machine-specific
   container IPs. Each teammate generates it locally with `make up` (or
